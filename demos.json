@@ -2,73 +2,186 @@
   {
     "slug": "morning-sheet",
     "title": "The morning sheet",
+    "repo": "demo-morning-sheet",
     "url": "https://morning-sheet.tasti.io/#tomorrow",
     "host": "morning-sheet.tasti.io",
-    "shot": "/shots/morning-sheet-tomorrow.jpg",
-    "blurb": "Every location on one page before opening, from the point of sale and the invoices it cannot see. Then tomorrow's rota, proposed from a half-hour forecast under BC's employment rules.",
+    "blurb": "One page a four-site group reads before opening: yesterday from the point of sale against each site's own normal, sixteen weeks of supplier invoices priced per kilogram, and tomorrow's rota moved toward a half-hour forecast under British Columbia's rules, waiting for a manager to approve it.",
     "replaces": "Rebuilding yesterday by hand, and copying last week's rota forward",
     "time": "about 30 minutes a day, plus the weekly rota",
-    "point": "A Friday rota copied forward puts six servers on at 14:00, hours before the dinner rush",
-    "live": true
+    "point": "Your own Friday puts six servers on at 14:00 and the rush starts at 17:30. It names who moves, and only flags a supplier price that is worth about $150 a month or more.",
+    "figures": [
+      {
+        "value": "$150",
+        "basis": "The demo's own reporting threshold: a supplier price move is only shown when it is worth about $150 a month or more."
+      }
+    ],
+    "model": "Transcribes invoices once, on arrival. No model on a page view.",
+    "modelRole": "transcribes",
+    "shot": {
+      "light": "/shots/morning-sheet-light.webp",
+      "dark": "/shots/morning-sheet-dark.webp",
+      "alt": "Tomorrow at Harbour Street: a half-hour forecast against what the usual servers can carry, two proposed changes with reasons, and the rota as a timeline"
+    },
+    "stats": {
+      "unitTests": 235,
+      "e2eTests": 10,
+      "functions": 3
+    }
   },
   {
     "slug": "avo",
     "title": "Avo",
+    "repo": "demo-avo",
     "url": "https://avo.tasti.io",
     "host": "avo.tasti.io",
-    "shot": "/shots/avo.jpg",
-    "blurb": "You say it once. It reaches the website, Instagram and Google in three different registers, and the agent checks the page before it tells you it is done.",
-    "replaces": "Writing one announcement four times, then not being sure the fourth went out",
+    "blurb": "Say it once. Avo drafts the announcement for the website, Instagram and Google, each in its own voice, publishes only what you approve, then fetches the live page before it tells you anything is done.",
+    "replaces": "Writing one announcement three ways, then not being sure the third went out",
     "time": "about 20 minutes per announcement",
-    "point": "Every channel is verified against the live page, so the one that silently did not publish is caught the same morning",
-    "live": true
+    "point": "Done means the agent looked at the live page and found the approved words. A channel it cannot check is reported as queued, not sent.",
+    "figures": [],
+    "model": "Drafts the three texts. Code publishes and checks the page.",
+    "modelRole": "drafts",
+    "shot": {
+      "light": "/shots/avo-light.webp",
+      "dark": "/shots/avo-dark.webp",
+      "alt": "Avo after one sentence: three drafts for the website banner, Instagram and Google Business, with the website marked verified and the other two queued, not sent"
+    },
+    "stats": {
+      "unitTests": 341,
+      "e2eTests": 9,
+      "functions": 4
+    }
   },
   {
     "slug": "invoices",
     "title": "The invoice reader",
+    "repo": "demo-invoice-reader",
     "url": "https://invoices.tasti.io",
     "host": "invoices.tasti.io",
-    "shot": "/shots/invoices.jpg",
-    "blurb": "Drop in one supplier invoice, PDF or photo. Your own lines come back with a price per kilogram beside each, and anything it cannot price honestly is set aside with the reason. Nothing is kept.",
-    "replaces": "A calculator, the invoice, and guessing what is inside a 4/5 LB case",
+    "blurb": "Drop in one supplier invoice, a PDF or a photo. Your own lines come back with a price per kilogram, litre or each beside every one, checked against the printed subtotal to the cent. Anything it cannot price honestly is set aside with the reason. Nothing is kept.",
+    "replaces": "A calculator, the invoice, and a unit conversion per line",
     "time": "about 10 minutes per invoice, done properly",
-    "point": "Two cases at the same price can hide a 20% difference per kilogram, and only the division shows it",
-    "live": true
+    "point": "A 5 x 2.5 KG case and a 25 LB case only compare once both are a price per kilogram. On the sample invoice the mozzarella works out at $9.45/kg.",
+    "figures": [
+      {
+        "value": "$9.45",
+        "basis": "The sample invoice in the demo: 4 cases of 5 x 2.5 KG for $472.50 is 50 kg, so $9.45 per kilogram."
+      }
+    ],
+    "model": "Transcribes the page as printed. Code does every division.",
+    "modelRole": "transcribes",
+    "shot": {
+      "light": "/shots/invoices-light.webp",
+      "dark": "/shots/invoices-dark.webp",
+      "alt": "The sample invoice read: 8 of 10 lines priced per kilogram, litre or each, and the lines reconciled to the printed subtotal of $1,881.96"
+    },
+    "stats": {
+      "unitTests": 141,
+      "e2eTests": 7,
+      "functions": 1
+    }
   },
   {
     "slug": "delivery",
     "title": "Where the delivery money went",
+    "repo": "demo-delivery-recon",
     "url": "https://delivery.tasti.io",
     "host": "delivery.tasti.io",
-    "shot": "/shots/delivery.jpg",
-    "blurb": "DoorDash, Uber Eats and SkipTheDishes payout statements checked against the POS and the bank, order by order. Commission kept on refunded orders, payouts that never landed, deposits that came in short.",
+    "blurb": "DoorDash, Uber Eats and SkipTheDishes payout statements checked against the POS and the bank, order by order. Commission kept on refunded orders, payouts that never landed and deposits that came in short, each with the number to raise.",
     "replaces": "Ticking app payouts against the bank only when the month looks off",
-    "time": "about 2 hours a month for a two-site group, if anyone does it",
-    "point": "At $40,000 a month through the apps, a one percent gap between statement and bank is $400 a month",
-    "live": true
+    "time": "a spreadsheet per app per week, if anyone does it",
+    "point": "At $40,000 a month through the apps, a 1% gap between statement and bank is $400 a month, or $4,800 a year.",
+    "figures": [
+      {
+        "value": "$40,000",
+        "basis": "Assumed monthly sales through the delivery apps."
+      },
+      {
+        "value": "$400",
+        "basis": "1% of $40,000."
+      },
+      {
+        "value": "$4,800",
+        "basis": "$400 a month for 12 months."
+      }
+    ],
+    "model": "None. Every dollar on the page is a sum of rows you can read.",
+    "modelRole": "none",
+    "shot": {
+      "light": "/shots/delivery-light.webp",
+      "dark": "/shots/delivery-dark.webp",
+      "alt": "The three-way match for a fictional two-site group: POS tickets to app statements to bank deposits, the gap to chase, and a week-by-week chart"
+    },
+    "stats": {
+      "unitTests": 141,
+      "e2eTests": 9,
+      "functions": 2
+    }
   },
   {
     "slug": "prices",
     "title": "Price sync",
+    "repo": "demo-price-sync",
     "url": "https://prices.tasti.io",
     "host": "prices.tasti.io",
-    "shot": "/shots/prices.jpg",
-    "blurb": "One price change across the till, the website and three delivery apps. Every channel checked against your own markup rule, what each sale really leaves, an approval step, and a second look after the send that catches the app which said yes and changed nothing.",
+    "blurb": "One price change across the till, the website and three delivery apps. A rule in, every price out, approved by a person, sent, and then looked at again, because the app that says yes is not always the app that changed.",
     "replaces": "The same price edit in five admin screens, and hoping all five took",
     "time": "about 2 hours per price round, plus the drift nobody sees",
-    "point": "Three weeks of app prices lagging a 4% increase, on $40,000 a month through the apps, is about $1,200",
-    "live": true
+    "point": "Three weeks of app prices lagging a 4% increase, on $40,000 a month through the apps, is about $1,108 (52 weeks over 12 months).",
+    "figures": [
+      {
+        "value": "$40,000",
+        "basis": "Assumed monthly sales through the delivery apps."
+      },
+      {
+        "value": "$1,108",
+        "basis": "40,000 x 12 / 52 x 4% x 3 weeks = $1,107.69, rounded to the dollar, as in the demo."
+      }
+    ],
+    "model": "None. Every price is arithmetic; every channel is read back after it says yes.",
+    "modelRole": "none",
+    "shot": {
+      "light": "/shots/prices-light.webp",
+      "dark": "/shots/prices-dark.webp",
+      "alt": "The second look after sending: Uber Eats said it accepted all six prices but shows three unchanged, and SkipTheDishes refused one it could not match"
+    },
+    "stats": {
+      "unitTests": 243,
+      "e2eTests": 11,
+      "functions": 4
+    }
   },
   {
     "slug": "tips",
     "title": "Tips, ready for payroll",
+    "repo": "demo-tips",
     "url": "https://tips.tasti.io",
     "host": "tips.tasti.io",
-    "shot": "/shots/tips.jpg",
-    "blurb": "A week of tips across four rooms. The missed clock-out and the owner behind the bar are decided by a person, not guessed by a formula. Split to the cent by written rules, signed off per room, and every member of staff gets their own working on their phone.",
-    "replaces": "A manager, a spreadsheet and two hours per room every pay period",
-    "time": "about 2 hours per room per pay period",
-    "point": "At 4 rooms, 2 hours each, 26 pay periods and $35 an hour, that is about $7,300 a year of manager time, before the disputes",
-    "live": true
+    "blurb": "A week of tips across four rooms. The open punch and the director behind the bar are decided by a person, not guessed by a formula. Split to the cent by a written policy, signed off room by room, exported for payroll, and explained to every person who shares in it.",
+    "replaces": "A manager, a spreadsheet and rules that live in their head, every pay period",
+    "time": "a couple of hours per room per pay period",
+    "point": "In the sample week, five open questions hold $2,780.79 of $15,456.22 until a person decides, and the rooms add up to the tips taken, to the cent.",
+    "figures": [
+      {
+        "value": "$15,456.22",
+        "basis": "Card and declared cash tips in the demo's invented pay week."
+      },
+      {
+        "value": "$2,780.79",
+        "basis": "The pools held by the five exceptions until a person decides them."
+      }
+    ],
+    "model": "None. Pay is the last place to put a guess.",
+    "modelRole": "none",
+    "shot": {
+      "light": "/shots/tips-light.webp",
+      "dark": "/shots/tips-dark.webp",
+      "alt": "The pay week: $15,456.22 in tips across four rooms, $2,780.79 held until a person decides, and the pool drawn as a flow from each room to the people who worked it"
+    },
+    "stats": {
+      "unitTests": 170,
+      "e2eTests": 8,
+      "functions": 2
+    }
   }
 ]

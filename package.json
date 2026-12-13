@@ -1,6 +1,43 @@
 {
   "name": "tasti-demo-gallery",
   "private": true,
-  "version": "1.0.0",
-  "description": "One link that lists every working demo, so a cold reply has somewhere cheap to go."
+  "type": "module",
+  "version": "2.0.0",
+  "description": "demo.tasti.io: one page that lists every Tasti.io working demo, built from demos.json.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build --ssr src/render.tsx --outDir .ssr --emptyOutDir && vite build && node scripts/prerender.ts",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "lint": "biome check .",
+    "format": "biome check --write .",
+    "test": "vitest run",
+    "e2e": "npm run build && playwright test",
+    "shots": "node scripts/shots.ts",
+    "stats": "node scripts/stats.ts",
+    "media": "npm run build && MEDIA=1 playwright test e2e/media.spec.ts"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.11",
+    "@fontsource-variable/bricolage-grotesque": "^5.3.2",
+    "@fontsource-variable/geist": "^5.3.1",
+    "@fontsource-variable/geist-mono": "^5.3.1",
+    "@playwright/test": "^1.66.0",
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/node": "^22.20.8",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "sharp": "^0.34.5",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^6.0.3",
+    "vite": "^8.4.2",
+    "vitest": "^5.1.2",
+    "zod": "^4.6.7"
+  }
 }
