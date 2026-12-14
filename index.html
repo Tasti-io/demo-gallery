@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Working demos · Tasti.io</title>
+    <meta
+      name="description"
+      content="Things that run, not slides. Six jobs a multi-location restaurant operator does by hand today, each done properly end to end on an invented group. Open source, no sign-in."
+    />
+    <link rel="canonical" href="https://demo.tasti.io/" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#f6f7f7" />
+    <meta name="color-scheme" content="light dark" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Tasti.io demos" />
+    <meta property="og:url" content="https://demo.tasti.io/" />
+    <meta property="og:title" content="Things that run · Tasti.io working demos" />
+    <meta
+      property="og:description"
+      content="Six restaurant back-office jobs done properly: invoices per kilo, the morning sheet, delivery payouts, price sync, tips and Avo. Open source, no sign-in."
+    />
+    <meta property="og:image" content="https://demo.tasti.io/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Tasti.io demos: Things that run" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Things that run · Tasti.io working demos" />
+    <meta name="twitter:description" content="Six restaurant back-office jobs done properly. Open source, no sign-in." />
+    <meta name="twitter:image" content="https://demo.tasti.io/og.png" />
+
+    <script>
+      // Theme before first paint, so dark visitors never see a white flash.
+      (() => {
+        let t = null;
+        try {
+          t = localStorage.getItem("tasti-theme");
+        } catch {}
+        if (t !== "light" && t !== "dark") t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        document.documentElement.dataset.theme = t;
+      })();
+    </script>
+    <script type="module" src="/src/client.ts"></script>
+  </head>
+  <body>
+    <!--app-->
+  </body>
+</html>
